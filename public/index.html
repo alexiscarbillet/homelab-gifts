@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f2f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1416" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- use-credentials: without it the browser asks for this file without the lab certificate. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+    <title>Gifts | Homelab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-group">
+          <a class="home-link" href="https://home.lab.internal/" aria-label="Homepage, all apps" title="All apps">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          </a>
+          <a class="brand" href="/" aria-label="Homelab Gifts">
+            <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9.5" rx="1"/><rect x="3" y="7.5" width="18" height="3.5" rx="1"/><path d="M12 7.5v13"/><path d="M12 7.5C10.8 4.2 7 3.6 7 5.6c0 1.6 2.6 1.9 5 1.9zM12 7.5c1.2-3.3 5-3.9 5-1.9 0 1.6-2.6 1.9-5 1.9z"/></svg></span>
+            <span>homelab <strong>gifts</strong></span>
+          </a>
+        </div>
+        <button class="name-button" id="edit-name" type="button" title="Change your name" hidden></button>
+      </header>
+
+      <main>
+        <p class="page-error" id="page-error" role="alert" hidden></p>
+
+        <section class="intro" id="intro" hidden>
+          <div>
+            <p class="eyebrow">Only you see this list</p>
+            <h1>Gift ideas</h1>
+            <p class="intro-copy" id="intro-copy"></p>
+          </div>
+          <button class="button button-primary" id="add" type="button">+ Add an idea</button>
+        </section>
+
+        <div class="toolbar" id="toolbar" hidden>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Status">
+            <button type="button" role="tab" data-status="idea">Ideas</button>
+            <button type="button" role="tab" data-status="bought">Bought</button>
+            <button type="button" role="tab" data-status="given">Given</button>
+          </div>
+          <label class="for-filter" id="for-filter-label" hidden>For
+            <select id="for-filter"></select>
+          </label>
+        </div>
+
+        <p class="summary" id="summary" hidden></p>
+        <div class="ideas" id="ideas"></div>
+      </main>
+
+      <footer class="site-footer">Each of you has a list of your own, and neither sees the other's.</footer>
+    </div>
+
+    <dialog class="dialog" id="names" aria-labelledby="names-heading">
+      <form id="names-form" autocomplete="off">
+        <h2 id="names-heading">Your name</h2>
+        <label><span class="sr-only">Name</span><input id="name" maxlength="40" required></label>
+        <p class="form-error" id="name-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" id="names-cancel" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="idea-dialog" aria-labelledby="idea-heading">
+      <form id="idea-form" autocomplete="off">
+        <h2 id="idea-heading">New idea</h2>
+        <label>For
+          <select id="idea-for"></select>
+        </label>
+        <label id="idea-someone-row" hidden>Their name
+          <input id="idea-someone" maxlength="60" placeholder="Who it is for">
+        </label>
+        <label>Idea
+          <input id="idea-title" maxlength="120" required placeholder="A good pair of hiking socks">
+        </label>
+        <label>Link <small>(optional)</small>
+          <input id="idea-link" type="url" maxlength="500" placeholder="https://…">
+        </label>
+        <div class="field-row">
+          <label>Price <small>(optional)</small>
+            <input id="idea-price" type="number" min="0" max="1000000" step="0.01" inputmode="decimal">
+          </label>
+          <label>Occasion <small>(optional)</small>
+            <input id="idea-occasion" maxlength="40" list="occasions" placeholder="Birthday">
+          </label>
+        </div>
+        <label>Notes <small>(optional)</small>
+          <textarea id="idea-notes" maxlength="1000" rows="3" placeholder="Size, colour, where you saw it"></textarea>
+        </label>
+        <div class="field-row">
+          <label>Status
+            <select id="idea-status">
+              <option value="idea">Idea</option>
+              <option value="bought">Bought</option>
+              <option value="given">Given</option>
+            </select>
+          </label>
+          <label id="idea-given-row" hidden>Given on
+            <input id="idea-given" type="date">
+          </label>
+        </div>
+        <p class="form-error" id="idea-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" id="idea-cancel" type="button">Cancel</button>
+          <button class="button button-primary" id="idea-submit" type="submit">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <datalist id="occasions">
+      <option value="Birthday"></option>
+      <option value="Christmas"></option>
+      <option value="Anniversary"></option>
+      <option value="Valentine's Day"></option>
+      <option value="Just because"></option>
+    </datalist>
+  </body>
+</html>
